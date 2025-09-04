@@ -2,6 +2,10 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import { errorHandler } from './middlewares/errorHandler';
+import swaggerUi from 'swagger-ui-express';
+import { swagerSpec } from './docs/openapi';
+
+import TastRouter from './modules/task/task.routes';
 
 export function createApp() {
   const app = express();
@@ -10,9 +14,13 @@ export function createApp() {
   app.use(cors());
   app.use(express.json());
 
+  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swagerSpec));
+
   app.get('/health', (req, res) => {
     res.status(200).send('OK');
   });
+
+  app.use('/task', TastRouter);
 
   app.use(errorHandler);
   return app;
