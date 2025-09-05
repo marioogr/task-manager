@@ -60,7 +60,22 @@ paths:
           description: "Invalid input"
         404:
           description: "Task not found"
-
+    delete:
+      tags: ["Tasks"]
+      summary: "Delete a task"
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: "ID of the task to delete"
+      responses:
+        204:
+          description: "Task deleted successfully"
+        404:
+          description: "Task not found"
+  
           
 components:
   schemas:

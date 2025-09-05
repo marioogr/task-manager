@@ -34,4 +34,13 @@ export class TaskController {
       next(error);
     }
   }
+  async deleteTask(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { id } = req.params;
+      await this.taskService.deleteTask(Number(id));
+      res.status(204).send();
+    } catch (error) {
+      next(error);
+    }
+  }
 }
