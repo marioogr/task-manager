@@ -45,7 +45,10 @@ A simple backend application for managing tasks, built with Node.js, Express, an
 - Express
 - TypeScript
 - Prisma
-- SQLite (or any other database supported by Prisma)
+- PostgreSQL (or any other supported database)
+- Socket.IO (for real-time communication)
+- Swagger (for API documentation)
+- Jest (for testing)
 - Pino (for logging)
 - dotenv (for environment variable management)
 - Zod (for schema validation)

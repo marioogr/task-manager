@@ -6,9 +6,41 @@ export class TaskController {
 
   async createTask(req: Request, res: Response, next: NextFunction) {
     try {
-      const { title, description } = req.body;
-      const newTask = await this.taskService.createTask({ title, description });
-      res.status(201).json(newTask);
+      const taskData = req.body;
+      const newTask = await this.taskService.createTask(taskData);
+      res.status(201).json({
+        success: true,
+        message: 'Tarea creada exitosamente',
+        data: newTask
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async getAllTasks(req: Request, res: Response, next: NextFunction) {
+    try {
+      const tasks = await this.taskService.getAllTasks();
+      res.status(200).json({
+        success: true,
+        message: 'Tareas obtenidas exitosamente',
+        data: tasks,
+        count: tasks.length
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async getTaskById(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { id } = req.params;
+      const task = await this.taskService.getTaskById(Number(id));
+      res.status(200).json({
+        success: true,
+        message: 'Tarea obtenida exitosamente',
+        data: task
+      });
     } catch (error) {
       next(error);
     }
@@ -17,28 +49,26 @@ export class TaskController {
   async updateTask(req: Request, res: Response, next: NextFunction) {
     try {
       const { id } = req.params;
-      const { status } = req.body;
-      const updatedTask = await this.taskService.updateTask(Number(id), {
-        status,
+      const updateData = req.body;
+      const updatedTask = await this.taskService.updateTask(Number(id), updateData);
+      res.status(200).json({
+        success: true,
+        message: 'Tarea actualizada exitosamente',
+        data: updatedTask
       });
-      res.status(200).json(updatedTask);
     } catch (error) {
       next(error);
     }
   }
-  async getAllTasks(req: Request, res: Response, next: NextFunction) {
-    try {
-      const tasks = await this.taskService.getAllTasks();
-      res.status(200).json(tasks);
-    } catch (error) {
-      next(error);
-    }
-  }
+
   async deleteTask(req: Request, res: Response, next: NextFunction) {
     try {
       const { id } = req.params;
       await this.taskService.deleteTask(Number(id));
-      res.status(204).send();
+      res.status(200).json({
+        success: true,
+        message: 'Tarea eliminada exitosamente'
+      });
     } catch (error) {
       next(error);
     }

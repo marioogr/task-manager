@@ -6,17 +6,20 @@ import swaggerUi from 'swagger-ui-express';
 import { swagerSpec } from './docs/openapi';
 
 import TastRouter from './modules/task/task.routes';
+import { validate } from './middlewares/validate';
 
 export function createApp() {
   const app = express();
 
   app.use(helmet());
-  app.use(cors({
-    origin: '*',
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-    credentials: true
-  }));
+  app.use(
+    cors({
+      origin: '*',
+      methods: ['GET', 'POST', 'PUT', 'DELETE'],
+      allowedHeaders: ['Content-Type', 'Authorization'],
+      credentials: true,
+    }),
+  );
   app.use(express.json());
 
   app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swagerSpec));
@@ -26,6 +29,7 @@ export function createApp() {
   });
 
   app.use('/task', TastRouter);
+  app.use(validate);
 
   app.use(errorHandler);
   return app;

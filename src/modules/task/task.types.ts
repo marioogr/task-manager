@@ -1,3 +1,5 @@
+import z from 'zod';
+import { createTaskSchema, updateTaskSchema } from './task.validators';
 
 export interface Task {
   id: number;
@@ -8,11 +10,6 @@ export interface Task {
   updatedAt: Date;
 }
 
-export interface CreateTaskDTO {
-  title: string;
-  description?: string;
-}
+export type CreateTaskDTO = z.infer<typeof createTaskSchema>;
 
-export interface UpdateTaskDTO {
-  status: 'pendiente' | 'completada';
-}
+export type UpdateTaskDTO = z.infer<typeof updateTaskSchema>;

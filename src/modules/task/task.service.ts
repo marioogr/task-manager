@@ -22,7 +22,10 @@ export class TaskService {
     
     const updatedTask = await this.taskRepository.updateTask(id, updatedTaskData);
     
-    eventBus.emit(DOMAIN_EVENTS.TASK_UPDATED, updatedTask);
+    eventBus.emit(DOMAIN_EVENTS.TASK_UPDATED, {
+      id: updatedTask.id,
+      status: updatedTask.status,
+    });
     
     return updatedTask;
   }
