@@ -11,7 +11,7 @@ export class TaskController {
       res.status(201).json({
         success: true,
         message: 'Tarea creada exitosamente',
-        data: newTask
+        data: newTask,
       });
     } catch (error) {
       next(error);
@@ -25,7 +25,7 @@ export class TaskController {
         success: true,
         message: 'Tareas obtenidas exitosamente',
         data: tasks,
-        count: tasks.length
+        count: tasks.length,
       });
     } catch (error) {
       next(error);
@@ -39,7 +39,7 @@ export class TaskController {
       res.status(200).json({
         success: true,
         message: 'Tarea obtenida exitosamente',
-        data: task
+        data: task,
       });
     } catch (error) {
       next(error);
@@ -54,7 +54,7 @@ export class TaskController {
       res.status(200).json({
         success: true,
         message: 'Tarea actualizada exitosamente',
-        data: updatedTask
+        data: updatedTask,
       });
     } catch (error) {
       next(error);
@@ -67,7 +67,7 @@ export class TaskController {
       await this.taskService.deleteTask(Number(id));
       res.status(200).json({
         success: true,
-        message: 'Tarea eliminada exitosamente'
+        message: 'Tarea eliminada exitosamente',
       });
     } catch (error) {
       next(error);

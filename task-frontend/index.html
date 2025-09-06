@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestor de Tareas</title>
+    <link rel="stylesheet" href="index.css" />
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Gestor de Tareas</h1>
+      </header>
+
+      <!-- Formulario para agregar nueva tarea -->
+      <section class="add-task-section">
+        <h2>➕ Agregar Nueva Tarea</h2>
+        <form id="addTaskForm" class="task-form">
+          <div class="form-group">
+            <label for="taskTitle">Título de la tarea *</label>
+            <input
+              type="text"
+              id="taskTitle"
+              name="title"
+              required
+              maxlength="100"
+              placeholder="Ej: Completar el proyecto..."
+            />
+            <div class="error-message" id="titleError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="taskDescription">Descripción (opcional)</label>
+            <textarea
+              id="taskDescription"
+              name="description"
+              maxlength="500"
+              rows="3"
+              placeholder="Detalles adicionales sobre la tarea..."
+            ></textarea>
+            <div class="error-message" id="descriptionError"></div>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <span class="btn-text">Agregar Tarea</span>
+            <div class="spinner" id="addSpinner"></div>
+          </button>
+        </form>
+      </section>
+
+      <!-- Lista de tareas -->
+      <section class="tasks-section">
+        <div class="section-header">
+          <h2>Lista de Tareas</h2>
+          <div class="tasks-summary">
+            <span class="tasks-count">Total: <span id="totalCount">0</span></span>
+            <span class="tasks-pending">Pendientes: <span id="pendingCount">0</span></span>
+            <span class="tasks-completed">Completadas: <span id="completedCount">0</span></span>
+          </div>
+        </div>
+
+        <div class="loading" id="loadingTasks">
+          <div class="spinner large"></div>
+          <span>Cargando tareas...</span>
+        </div>
+
+        <div class="no-tasks" id="noTasks" style="display: none">
+          <p>🎉 ¡No hay tareas! Agrega una nueva para comenzar.</p>
+        </div>
+
+        <div class="task-list" id="taskList"></div>
+      </section>
+
+      <div class="toast" id="toast">
+        <div class="toast-content">
+          <span class="toast-message" id="toastMessage"></span>
+          <button class="toast-close" id="toastClose">&times;</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

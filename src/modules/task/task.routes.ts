@@ -3,11 +3,7 @@ import { TaskController } from './task.controller';
 import { TaskService } from './task.service';
 import { PrismaTaskRepository } from './task.repo.prisma';
 import { validateBody, validateParams } from '../../middlewares/validate';
-import {
-  createTaskSchema,
-  updateTaskSchema,
-  taskIdSchema,
-} from './task.validators';
+import { createTaskSchema, updateTaskSchema, taskIdSchema } from './task.validators';
 
 const taskRepository = new PrismaTaskRepository();
 const taskService = new TaskService(taskRepository);

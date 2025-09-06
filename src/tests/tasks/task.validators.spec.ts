@@ -22,7 +22,6 @@ describe('Task Validators', () => {
       });
     });
 
-
     it('should parse valid payload with title and description', () => {
       const data = { title: 'My Task', description: 'A valid description' };
       expect(() => createTaskSchema.parse(data)).not.toThrow();

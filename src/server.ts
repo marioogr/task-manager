@@ -5,7 +5,6 @@ import { registerTaskNamespace } from './infra/websocket/namespaces/task.namespa
 import { registerEventListeners } from './infra/websocket/events/listeners';
 import http from 'http';
 
-
 const app = createApp();
 const PORT = process.env.PORT || 3000;
 

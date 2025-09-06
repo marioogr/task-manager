@@ -9,9 +9,9 @@ export const initSocketServer = (httpServer: HttpServer) => {
       origin: '*',
       methods: ['GET', 'POST'],
       allowedHeaders: ['Content-Type'],
-      credentials: true
+      credentials: true,
     },
-    transports: ['websocket', 'polling']
+    transports: ['websocket', 'polling'],
   });
   return io;
 };

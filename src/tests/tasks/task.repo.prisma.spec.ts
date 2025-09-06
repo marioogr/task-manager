@@ -34,7 +34,12 @@ describe('PrismaTaskRepository', () => {
 
   it('should create a new task', async () => {
     const input: CreateTaskDTO = { title: 'Test Task', description: 'Test Description' };
-    const createdTask = { id: 1, title: 'Test Task', description: 'Test Description', status: 'pendiente' };
+    const createdTask = {
+      id: 1,
+      title: 'Test Task',
+      description: 'Test Description',
+      status: 'pendiente',
+    };
     mockedPrisma.task.create.mockResolvedValue(createdTask);
 
     const result = await repo.createTask(input);

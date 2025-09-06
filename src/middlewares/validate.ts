@@ -7,13 +7,13 @@ const formatZodError = (error: ZodError) => {
   return issues.map((err: ZodIssue) => ({
     field: err.path.join('.'),
     message: err.message,
-    code: err.code
+    code: err.code,
   }));
 };
 
 // Middleware para validar el body de la request
-export const validateBody = (schema: ZodSchema) => 
-  (req: Request, res: Response, next: NextFunction) => {
+export const validateBody =
+  (schema: ZodSchema) => (req: Request, res: Response, next: NextFunction) => {
     try {
       req.body = schema.parse(req.body);
       next();
@@ -22,19 +22,19 @@ export const validateBody = (schema: ZodSchema) =>
         return res.status(400).json({
           error: 'VALIDATION_ERROR',
           message: 'Datos de entrada inválidos',
-          details: formatZodError(error)
+          details: formatZodError(error),
         });
       }
       return res.status(500).json({
         error: 'INTERNAL_ERROR',
-        message: 'Error interno del servidor'
+        message: 'Error interno del servidor',
       });
     }
   };
 
 // Middleware para validar parámetros de la URL
-export const validateParams = (schema: ZodSchema) => 
-  (req: Request, res: Response, next: NextFunction) => {
+export const validateParams =
+  (schema: ZodSchema) => (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = schema.parse(req.params);
       req.params = parsed as any;
@@ -44,19 +44,19 @@ export const validateParams = (schema: ZodSchema) =>
         return res.status(400).json({
           error: 'VALIDATION_ERROR',
           message: 'Parámetros de URL inválidos',
-          details: formatZodError(error)
+          details: formatZodError(error),
         });
       }
       return res.status(500).json({
         error: 'INTERNAL_ERROR',
-        message: 'Error interno del servidor'
+        message: 'Error interno del servidor',
       });
     }
   };
 
 // Middleware para validar query parameters
-export const validateQuery = (schema: ZodSchema) => 
-  (req: Request, res: Response, next: NextFunction) => {
+export const validateQuery =
+  (schema: ZodSchema) => (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = schema.parse(req.query);
       req.query = parsed as any;
@@ -66,12 +66,12 @@ export const validateQuery = (schema: ZodSchema) =>
         return res.status(400).json({
           error: 'VALIDATION_ERROR',
           message: 'Parámetros de consulta inválidos',
-          details: formatZodError(error)
+          details: formatZodError(error),
         });
       }
       return res.status(500).json({
         error: 'INTERNAL_ERROR',
-        message: 'Error interno del servidor'
+        message: 'Error interno del servidor',
       });
     }
   };

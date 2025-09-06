@@ -49,7 +49,7 @@ describe('TaskController', () => {
       expect(res.json).toHaveBeenCalledWith({
         success: true,
         message: 'Tarea creada exitosamente',
-        data: newTask
+        data: newTask,
       });
       expect(next).not.toHaveBeenCalled();
     });
@@ -87,7 +87,7 @@ describe('TaskController', () => {
       expect(res.json).toHaveBeenCalledWith({
         success: true,
         message: 'Tarea actualizada exitosamente',
-        data: task
+        data: task,
       });
     });
 
@@ -133,7 +133,7 @@ describe('TaskController', () => {
         success: true,
         message: 'Tareas obtenidas exitosamente',
         data: tasks,
-        count: tasks.length
+        count: tasks.length,
       });
     });
 
@@ -158,7 +158,7 @@ describe('TaskController', () => {
       expect(res.status).toHaveBeenCalledWith(200);
       expect(res.json).toHaveBeenCalledWith({
         success: true,
-        message: 'Tarea eliminada exitosamente'
+        message: 'Tarea eliminada exitosamente',
       });
     });
 
